@@ -6,5 +6,6 @@
 {%- assign t = site.data.i18n[page.lang] -%}
 <figure class="photo {{ include.classe }}">
   <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}" loading="lazy">
-  <figcaption>{% if include.legende %}{{ include.legende }} · {% endif %}{{ include.credit | default: t.credit_photo }}</figcaption>
+  {%- capture legende -%}{% if include.legende %}{{ include.legende }} · {% endif %}{{ include.credit | default: t.credit_photo }}{%- endcapture -%}
+  <figcaption>{{ legende | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
 </figure>
